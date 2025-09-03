@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - PSYCAPP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            max-width: 150px;
+        }
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="{% static 'images/logo.jpg' %}" alt="PSYCAPP Logo" class="logo">
+            <nav>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/messages">Messagerie</a>
+                <a href="/appointments">Rendez-vous</a>
+                <a href="/logout">Déconnexion</a>
+            </nav>
+        </header>
+        <h2>Votre Profil</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" value="[Nom Actuel]">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="[Email Actuel]">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone" value="[Téléphone Actuel]">
+            <label for="history">Historique Médical</label>
+            <textarea id="history" name="history">[Historique Actuel]</textarea>
+            <button type="submit" class="btn">Sauvegarder les modifications</button>
+        </form>
+        <a href="/change-password" class="btn" style="margin-top: 20px;">Changer le mot de passe</a>
+    </div>
+</body>
+</html>

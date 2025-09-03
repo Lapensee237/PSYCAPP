@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Page d'inscription pour les médecins de PSYCAPP -->
+<html lang="fr">
+<head>
+    <!-- Métadonnées pour le bon affichage et l'encodage -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Médecin - PSYCAPP</title>
+    <!-- Styles CSS pour la mise en page et les interactions -->
+    <style>
+        /* Style du corps de la page avec fond dégradé et centrage */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Conteneur du formulaire avec ombre portée et coins arrondis */
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            margin: 10px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            color: #34495e;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        /* Style des champs de saisie et des listes déroulantes */
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+            outline: none;
+        }
+        /* Style du bouton d'inscription avec effets de survol */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+        }
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .login-link a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Inscription Médecin</h1>
+        <form action="/register/doctor" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom" name="prenom" required>
+            </div>
+            <div class="form-group">
+                <label for="email_pro">Email Professionnel</label>
+                <input type="email" id="email_pro" name="email_pro" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telephone_pro">Téléphone Professionnel</label>
+                <input type="tel" id="telephone_pro" name="telephone_pro" required>
+            </div>
+            <div class="form-group">
+                <label for="numero_ordre">Numéro d'Inscription à l'Ordre des Médecins</label>
+                <input type="text" id="numero_ordre" name="numero_ordre" required>
+            </div>
+            <div class="form-group">
+                <label for="statut_licence">Statut de Licence</label>
+                <select id="statut_licence" name="statut_licence" required>
+                    <option value="">Sélectionnez un statut</option>
+                    <option value="actif">Actif</option>
+                    <option value="provisoire">Provisoire</option>
+                    <option value="restreint">Restreint</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="diplome">Diplôme Médical</label>
+                <input type="text" id="diplome" name="diplome" required>
+            </div>
+            <div class="form-group">
+                <label for="specialite">Spécialité</label>
+                <select id="specialite" name="specialite" required>
+                    <option value="">Sélectionnez une spécialité</option>
+                    <option value="psychiatre">Psychiatre</option>
+                    <option value="psychologue">Psychologue</option>
+                    <option value="psychotherapeute">Psychothérapeute</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirmer le mot de passe</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+            </div>
+            <button type="submit" class="btn">Je m'inscris</button>
+        </form>
+        <div class="login-link">
+            <p>Vous avez déjà un compte ? <a href="/login/doctor">Connectez-vous</a></p>
+        </div>
+    </div>
+</body>
+</html>

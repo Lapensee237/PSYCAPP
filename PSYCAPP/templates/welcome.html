@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+{% load static %}
+<!-- Page d'accueil après la landing page, présentant les options d'inscription -->
+<html lang="fr">
+<head>
+    <!-- Métadonnées pour le bon affichage et l'encodage -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace de santé - Bienvenue</title>
+    <!-- Styles CSS pour la mise en page et le design -->
+    <style>
+        /* Style du corps de la page avec fond dégradé et police personnalisée */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+        }
+        /* Style du logo SVG avec dimensions et marge */
+        .logo {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 20px;
+        }
+        /* Conteneur principal centré avec largeur maximale */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+        /* Conteneur pour le widget patient centré */
+        .patient-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        /* Style du widget patient élargi */
+        .patient-widget {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        /* Style du logo médecin cliquable */
+        .doctor-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .doctor-logo:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        /* Ajustement du conteneur principal */
+        .container {
+            position: relative;
+        }
+
+        /* Style des boutons avec effet de transition au survol */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Logo de PSYCAPP -->
+        <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="logo">
+        <h1>PSYCAPP - Votre Partenaire Santé</h1>
+        <h2>Bienvenue dans votre espace de santé</h2>
+        
+        <!-- Logo médecin en haut à droite -->
+        <a href="/register/doctor" class="doctor-logo">
+            👨‍⚕️
+        </a>
+        
+        <div class="patient-container">
+            <!-- Widget patient élargi -->
+            <div class="patient-widget">
+                <h2 style="color: #3498db; font-size: 2em; margin-bottom: 25px;">Espace Patient</h2>
+                <p style="font-size: 1.3em; line-height: 1.6; margin-bottom: 30px; color: #555;">
+         La santé n'a pas de prix car une santé représente un espoir pour l'humanité.
+         
+         "Un esprit saint dans un corps saint".
+                </p>
+                <a href="/register/patient" class="btn" style="font-size: 1.3em; padding: 18px 50px; margin-bottom: 20px;">Je m'inscris</a>
+                <p style="margin-top: 20px; font-size: 1em;">
+                    <a href="/login" style="color: #3498db; text-decoration: none; font-weight: 500;">Vous avez déjà un compte ? Connectez-vous</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Patient - PSYCAPP</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #3498db; }
+        .patient-info { background: #e8f4fd; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #3498db; color: white; }
+        tr:hover { background-color: #f5f5f5; }
+        .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; transition: background 0.3s; }
+        .back-link:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Détails du Patient: {{ patient.user.first_name }} {{ patient.user.last_name }}</h1>
+        
+        <div class="patient-info">
+            <p><strong>Email:</strong> {{ patient.user.email }}</p>
+            <p><strong>Téléphone:</strong> {{ patient.telephone }}</p>
+        </div>
+        
+        <h2>Historique des Données Psychologiques</h2>
+        {% if donnees %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Anxiété</th>
+                        <th>Stress</th>
+                        <th>Dépression</th>
+                        <th>Énergie</th>
+                        <th>Motivation</th>
+                        <th>Note Additionnelle</th>
+                        <th>Suggestions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in donnees %}
+                        <tr>
+                            <td>{{ d.date|date:"Y-m-d" }}</td>
+                            <td>{{ d.anxiete }}</td>
+                            <td>{{ d.stress }}</td>
+                            <td>{{ d.depression }}</td>
+                            <td>{{ d.energie }}</td>
+                            <td>{{ d.motivation }}</td>
+                            <td>{{ d.note_additionnelle }}</td>
+                            <td>
+                                {% for s in d.suggestions.all %}
+                                    {{ s.suggestion }}<br>
+                                {% endfor %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Aucune donnée psychologique disponible pour ce patient.</p>
+        {% endif %}
+        
+        <a href="{% url 'doctor_dashboard' %}" class="back-link">Retour au Dashboard</a>
+    </div>
+</body>
+</html>
